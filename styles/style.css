@@ -1,5 +1,254 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text);
+  font: 18px / 1.3 'IBM Plex Mono', monospace;
+  background: var(--page-bg) var(--cover) center / cover no-repeat fixed;
+}
+
+.header,
+.footer {
+  position: relative;
+  display: grid;
+  min-block-size: 668px;
+  block-size: 100vh;
+  block-size: 100dvb;
+  padding: var(--page-padding);
+}
+
+.header {
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  color: var(--control);
+  content: '';
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--page-padding);
+  inset-inline-end: var(--page-padding);
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--page-padding);
+  inset-inline-start: var(--page-padding);
+  border-block-end: 1px solid;
+  border-inline-start: 1px solid;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: var(--page-padding);
+  inset-inline-end: calc(var(--page-padding) + 9px);
+  display: var(--rec-display);
+  align-items: center;
+  gap: 10px;
+  color: var(--control);
+}
+
+.header__rec::after {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+  content: '';
+}
+
+.header__theme-menu {
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  display: block;
+  min-inline-size: 70px;
+  border: 1px solid transparent;
+  padding: 1px 12px;
+  color: var(--control);
+  line-height: 1;
+  text-transform: lowercase;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:not(:disabled):hover {
+  border-color: var(--control-hover);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.hero-title {
+  color: var(--heading);
+  font-size: var(--heading-size);
+  line-height: 0.825;
+  text-shadow: 4px 4px var(--accent);
+}
+
+.header__description {
+  justify-self: end;
+  inline-size: 100%;
+}
+
+.title-decor {
+  color: var(--label-text);
+  background-color: var(--accent);
+}
+
+.content {
+  display: grid;
+  gap: var(--section-gap);
+  padding: calc(var(--section-gap) - 10px) var(--page-padding);
+}
+
+.content__section,
+.content__articles,
+.content__article,
+.gallery {
+  display: grid;
+  gap: 20px;
+}
+
+.content__article {
+  gap: 10px;
+  align-content: start;
+}
+
+.content__title,
+.content__article-title,
+.content__article-subtitle,
+.gallery__title {
+  font-size: inherit;
+}
+
+.content__title {
+  color: var(--section-title);
+}
+
+.content__article-subtitle {
+  font-weight: 400;
+}
+
+.content__link {
+  text-decoration: none;
+  text-shadow: 2px 2px var(--accent);
+}
+
+.content__link:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.content__link:focus {
+  outline: none;
+}
+
+.content__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.gallery,
+.gallery__images {
+  gap: var(--page-padding);
+}
+
+.gallery__images {
+  display: grid;
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.footer {
+  place-items: center;
+}
+
+.footer__title {
+  text-shadow: 2px 2px var(--accent);
+}
+
+@media (width >= 768px) {
+  .header,
+  .footer {
+    min-block-size: 768px;
+  }
+
+  .header__title {
+    margin-inline-start: calc(-1 * var(--page-padding));
+  }
+
+  .header__description {
+    inline-size: 50%;
+  }
+
+  .content {
+    padding-block: 60px;
+  }
+
+  .content__section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content__articles {
+    grid-column: span 2;
+  }
+
+  .content__section_wide .content__articles {
+    grid-column: 1 / -1;
+  }
+
+  .gallery__images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__image_sunset,
+  .gallery__image_street {
+    grid-column: span 2;
+  }
+
+  .gallery__image_ice-cream,
+  .gallery__image_tape {
+    grid-row: span 2;
+  }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    align-self: start;
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .content__section_wide .content__articles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

@@ -5,14 +5,26 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Сложно сосредоточиться</title>
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="./images/favicon.ico" sizes="any" />
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles/globals.css" />
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/dark.css" />
+    <link rel="stylesheet" href="./styles/light.css" />
     <script src="./scripts/script.js"></script>
   </head>
   <body class="page">
     <header class="header decorated-zone">
-      <nav class="header__theme-menu">
+      <span class="header__rec" aria-hidden="true">REC</span>
+      <nav class="header__theme-menu" aria-label="Цветовая тема">
         <ul class="header__theme-menu-list">
           <li class="header__theme-menu-item">
             <button
+              type="button"
               class="header__theme-menu-button header__theme-menu-button_type_light"
             >
               День
@@ -20,6 +32,7 @@
           </li>
           <li class="header__theme-menu-item">
             <button
+              type="button"
               class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto"
               disabled
             >
@@ -28,6 +41,7 @@
           </li>
           <li class="header__theme-menu-item">
             <button
+              type="button"
               class="header__theme-menu-button header__theme-menu-button_type_dark"
             >
               Неон
@@ -35,6 +49,79 @@
           </li>
         </ul>
       </nav>
+      <h1 class="header__title hero-title">no focus</h1>
+      <p class="header__description title-decor"><strong>Что делать, когда не можешь делать ничего<br />Или почему нам так сложно сконцентрироваться, особенно когда очень надо</strong></p>
     </header>
+    <main class="content">
+      <section class="content__section" aria-labelledby="why">
+        <h2 class="content__title" id="why">Почему сосредоточиться так сложно</h2>
+        <div class="content__articles">
+          <article class="content__article">
+            <h3 class="content__article-title title-decor">Многозадачность</h3>
+            <p>Когда кажется, что мы делаем два сложных дела одновременно, мозг на самом деле <a class="content__link" href="https://www.apa.org/topics/research/multitasking" target="_blank" rel="noopener noreferrer">переключается между ними</a>. На каждое переключение уходит время. Например, после уведомления приходится заново вспоминать, на чём остановились в тексте. Поэтому даже короткие отвлечения могут растянуть работу.</p>
+          </article>
+          <article class="content__article">
+            <h3 class="content__article-title title-decor">Дофамин</h3>
+            <p>Сообщения и короткие видео обещают быструю награду. Результат большой задачи обычно виден позже, поэтому вернуться к ней после отвлечения бывает трудно. Если убрать уведомления и разбить работу на небольшие шаги, у внимания будет меньше поводов перескакивать.</p>
+          </article>
+        </div>
+      </section>
+      <section class="content__section content__section_wide" aria-labelledby="reduce">
+        <h2 class="content__title" id="reduce">Что снижает концентрацию внимания?</h2>
+        <div class="content__articles">
+          <article class="content__article">
+            <h3 class="content__article-title title-decor">Многозадачность</h3>
+            <p>Если параллельно отвечать на письма, читать чат и писать отчёт, ни одно дело не получает всего внимания. Попробуйте выделить для каждого занятия свой промежуток времени.</p>
+          </article>
+          <article class="content__article">
+            <h3 class="content__article-title title-decor">Еда</h3>
+            <p>Голод и жажда могут отвлекать сами по себе. Перед работой полезно вспомнить, когда вы ели, и поставить рядом стакан воды, чтобы не прерываться посреди задачи.</p>
+          </article>
+          <article class="content__article">
+            <h3 class="content__article-title title-decor">Гаджеты</h3>
+            <p>Даже одного уведомления хватает, чтобы потерять мысль. Оставьте на экране только нужные вкладки, а телефон на время уберите со стола или включите режим «Не беспокоить».</p>
+          </article>
+        </div>
+      </section>
+      <section class="content__section" aria-labelledby="how">
+        <h2 class="content__title" id="how">Как концентрироваться лучше, чем золотая рыбка (то есть дольше трёх секунд)</h2>
+        <div class="content__articles">
+          <h3 class="content__article-title title-decor">5 простых (на самом деле не очень) советов</h3>
+          <article class="content__article">
+            <h4 class="content__article-subtitle title-decor">Представьте небо и облака</h4>
+            <p>Если во время работы приходят посторонние мысли, попробуйте заметить их и дать им пройти, как облакам. Затем вернитесь к конкретному шагу, на котором остановились.</p>
+          </article>
+          <article class="content__article">
+            <h4 class="content__article-subtitle title-decor">Включите музыку</h4>
+            <p>Если окружающий шум мешает, попробуйте фоновую музыку без слов. Сравните, в каких условиях вам удобнее читать, писать или выполнять знакомую работу.</p>
+          </article>
+          <article class="content__article">
+            <h4 class="content__article-subtitle title-decor">Прогуляйтесь</h4>
+            <p>Когда долго работаешь за экраном, короткий перерыв помогает сменить обстановку. Можно выйти на улицу или просто пройтись и вернуться к задаче со свежим взглядом.</p>
+          </article>
+          <article class="content__article">
+            <h4 class="content__article-subtitle title-decor">Хорошо ешьте</h4>
+            <p>Заранее запланируйте обед и перерывы. Тогда не придётся решать, что съесть, именно в тот момент, когда требуется сосредоточиться.</p>
+          </article>
+          <article class="content__article">
+            <h4 class="content__article-subtitle title-decor">Читайте</h4>
+            <p>Выберите интересную книгу и выделите несколько минут на чтение. Если отвлеклись, вернитесь к последнему абзацу, который запомнили, и продолжайте.</p>
+          </article>
+        </div>
+      </section>
+      <section class="gallery" aria-labelledby="gallery">
+        <h2 class="gallery__title title-decor" id="gallery">А можно в картинках?</h2>
+        <div class="gallery__images">
+          <img class="gallery__image gallery__image_sunset" src="./images/sunset.png" alt="Закат над горным пейзажем" loading="lazy" />
+          <img class="gallery__image gallery__image_ice-cream" src="./images/ice-cream.png" alt="Десерт с мороженым" loading="lazy" />
+          <img class="gallery__image gallery__image_tape" src="./images/tape.png" alt="Аудиокассета" loading="lazy" />
+          <img class="gallery__image" src="./images/books.png" alt="Стопка книг" loading="lazy" />
+          <img class="gallery__image gallery__image_street" src="./images/street.png" alt="Улица в сумерках" loading="lazy" />
+        </div>
+      </section>
+    </main>
+    <footer class="footer decorated-zone">
+      <p class="footer__title hero-title">focus</p>
+    </footer>
   </body>
 </html>
